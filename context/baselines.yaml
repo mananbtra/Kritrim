@@ -1,0 +1,19 @@
+# context/baselines.yaml
+whitelisted_users:
+  - "NT AUTHORITY\\SYSTEM"
+  - "svc_backup"
+  - "svc_sccm"
+
+whitelisted_processes:
+  - "C:\\Windows\\System32\\svchost.exe"
+  - "C:\\Program Files\\Windows Defender\\MsMpEng.exe"
+
+whitelisted_ips:
+  - "10.0.0.1"      # Internal DNS
+  - "10.0.0.2"      # Domain Controller
+
+# Optional: Column name mappings so Kritrim knows which columns to filter against
+field_hints:
+  user_columns: ["User", "AccountName", "user_name", "SubjectUserName"]
+  process_columns: ["Image", "ProcessName", "process", "NewProcessName"]
+  ip_columns: ["SourceIp", "DestinationIp", "src_ip", "dst_ip", "ClientIP"]

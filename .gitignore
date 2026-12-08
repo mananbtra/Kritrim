@@ -1,0 +1,25 @@
+﻿# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Heavy Local RAG Databases & Cloned Rule Repos (Users rebuild via --build-index)
+data/skills_db/sigma/
+data/skills_db/chroma_index/
+*.pkl
+*.sqlite3
+*.duckdb
+
+# Sensitive Raw Telemetry & Generated Outputs (Keep sample_sysmon.csv only)
+data/raw_logs/*
+!data/raw_logs/sample_sysmon.csv
+output/drafts/*
+output/reports/*
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

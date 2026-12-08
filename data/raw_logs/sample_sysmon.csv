@@ -1,0 +1,5 @@
+UtcTime,EventID,User,Image,CommandLine,ParentImage,DestinationIp
+2026-11-21 10:01:02,1,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe,C:\Windows\system32\svchost.exe -k netsvcs,C:\Windows\System32\services.exe,
+2026-11-21 10:02:15,1,CORP\jdoe,C:\Program Files\Google\Chrome\Application\chrome.exe,"C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer,C:\Windows\explorer.exe,
+2026-11-21 10:03:40,1,CORP\jdoe,C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,powershell.exe -nop -w hidden -enc JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0AA==,C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE,185.220.101.45
+2026-11-21 10:05:11,1,CORP\svc_backup,C:\Program Files\BackupAgent\backup.exe,backup.exe --incremental,C:\Windows\System32\services.exe,10.0.0.1
