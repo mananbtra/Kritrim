@@ -9,25 +9,182 @@ A modular, dual-mode AI agent engineered to run completely locally on consumer h
 
 ## Quickstart (Windows / Linux)
 
+Follow the steps below to set up and run Kritrim locally.
+
+## Prerequisites
+
+Before getting started, make sure you have the following installed:
+
+- **Python 3.10+**
+- **Git**
+- **Ollama** – [Download Ollama](https://ollama.com/download)
+- **4 GB VRAM GPU** (recommended for local model inference; actual requirements depend on quantization and configuration)
+
+## 1. Clone the Repository
+
+Clone the Kritrim repository from GitHub and navigate to the project directory.
+
 ```bash
-# 1. Clone and set up virtual environment
-git clone [https://github.com/](https://github.com/)<your-username>/kritrim.git
+git clone https://github.com/mananbtra/kritrim.git
 cd kritrim
+```
+
+## 2. Set Up the Python Virtual Environment
+
+Create an isolated Python virtual environment to manage project dependencies.
+
+```bash
 python -m venv .venv
-# Windows: .\.venv\Scripts\Activate.ps1 | Linux/Mac: source .venv/bin/activate
+```
+
+### Activate the Virtual Environment
+
+**Windows (PowerShell):**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+Once activated, install the required Python dependencies:
+
+```bash
 pip install -r requirements.txt
+```
 
-# 2. Pull local Ollama models (fits inside 4GB VRAM)
+## 3. Download the Required Ollama Models
+
+Kritrim uses locally hosted Ollama models for code generation and text embeddings.
+
+First, make sure Ollama is installed and running.
+
+Pull the following models:
+
+### Code Generation Model
+
+```bash
 ollama pull qwen2.5-coder:3b
+```
+
+### Embedding Model
+
+```bash
 ollama pull nomic-embed-text
+```
 
-# 3. Seed SigmaHQ rules and build the local Hybrid RAG index (one-time setup)
-git clone --depth 1 [https://github.com/SigmaHQ/sigma.git](https://github.com/SigmaHQ/sigma.git) data/skills_db/sigma
+These models support local inference and embedding generation without requiring external LLM API access.
+
+## 4. Initialize the SigmaHQ Rules Repository
+
+Kritrim uses SigmaHQ's open-source detection rules as part of its detection engineering and threat-hunting workflow.
+
+Clone the SigmaHQ repository into the project's skills database directory:
+
+```bash
+git clone --depth 1 https://github.com/SigmaHQ/sigma.git data/skills_db/sigma
+```
+
+This downloads the latest available SigmaHQ repository snapshot with limited Git history.
+
+## 5. Build the Local Hybrid RAG Index
+
+After downloading the SigmaHQ rules, build the local Hybrid Retrieval-Augmented Generation (RAG) index.
+
+Run:
+
+```bash
 python main.py --build-index
+```
 
-# 4. Run Engineering Mode (Generate & unit-test Sigma rules from CSV schema)
+This is a one-time initialization step that prepares the local knowledge base for retrieval during subsequent operations.
+
+> **Note:** Rebuild the index whenever you make changes to the underlying knowledge base or SigmaHQ rules.
+
+## 6. Run Engineering Mode
+
+Engineering Mode is designed to generate and unit-test Sigma detection rules using the structure and schema of the provided CSV telemetry.
+
+Run the following command:
+
+```bash
 python main.py --mode engineering --csv data/raw_logs/sample_sysmon.csv
+```
 
-# 5. Run Analysis Mode (DuckDB telemetry profiling & MITRE Threat Hunt Report)
+### What This Mode Does
+
+- Reads the provided CSV telemetry.
+- Analyzes the available log fields and schema.
+- Generates Sigma detection rules based on the observed telemetry structure.
+- Performs rule validation and unit testing.
+
+## 7. Run Analysis Mode
+
+Analysis Mode performs security telemetry analysis and threat-hunting operations using DuckDB.
+
+Run:
+
+```bash
 python main.py --mode analysis --csv data/raw_logs/sample_sysmon.csv
+```
 
+### What This Mode Does
+
+- Loads and profiles the provided CSV telemetry.
+- Performs telemetry analysis using DuckDB.
+- Identifies potentially suspicious activity and behavioral patterns.
+- Supports MITRE ATT&CK-aligned threat hunting.
+- Generates a threat-hunting analysis report.
+
+## Project Setup Workflow
+
+The complete setup and execution sequence is:
+
+```text
+Clone Kritrim Repository
+          |
+          v
+Create Python Virtual Environment
+          |
+          v
+Install Dependencies
+          |
+          v
+Download Ollama Models
+          |
+          v
+Clone SigmaHQ Rules
+          |
+          v
+Build Local Hybrid RAG Index
+          |
+          v
+     Choose a Mode
+       /       \
+      v         v
+Engineering   Analysis
+   Mode         Mode
+      |          |
+      v          v
+Sigma Rule   Threat Hunting
+Generation     & Analysis
+      |          |
+      v          v
+Rule Testing  MITRE ATT&CK
+              Report
+```
+
+## Important Notes
+
+- Make sure Ollama is installed and running before executing Engineering Mode or Analysis Mode.
+- Ensure that `data/raw_logs/sample_sysmon.csv` exists in the project directory before running either mode for sample testing.
+- The SigmaHQ repository should be cloned only once. If the directory already exists, avoid cloning it again.
+- The Hybrid RAG index needs to be built before running the main workflows.
+- Model memory requirements depend on quantization, context length, GPU configuration, and runtime settings. A 4 GB VRAM GPU is a target configuration, not a guaranteed requirement for every setup.
+- Activate the Python virtual environment whenever you open a new terminal session.
+
+---
